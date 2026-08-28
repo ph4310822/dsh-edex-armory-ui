@@ -67,7 +67,9 @@ pnpm dsh plugin --profile web add file:/path/to/dsh-edex-armory-ui/packages/bund
 
 See [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md) for the full build, install,
 and iteration workflow, and [WIDGETS.md](WIDGETS.md) for the shell-bar widget
-architecture.
+architecture. The palette and border-language mapping is documented in
+[THEME.md](THEME.md), the reference analysis in `analysis.json` / `analysis.md`,
+and the project history in [CHANGELOG.md](CHANGELOG.md).
 
 ## Packages
 
