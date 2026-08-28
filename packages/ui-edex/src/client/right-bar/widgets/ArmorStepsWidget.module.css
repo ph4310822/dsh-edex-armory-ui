@@ -1,0 +1,135 @@
+/* ARMOR STEPS widget (featured): the 2×2 equipment step-card grid from the
+   SPACECORPS ARMORY reference. Cards use the reference's chamfered
+   corner-bracket chrome (thin teal brackets + subtle glow, near-black fill);
+   the active step's status dot blinks and the GO button pulses. */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 4px;
+}
+
+/* Each step card: corner-bracket treatment (presence corner-brackets, 1px
+   #4fbcc7 accent, subtle glow), near-black fill, chamfered feel via the
+   brackets sitting inset from the corners. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 58px;
+  padding: 4px 6px;
+  background: var(--edex-panel-2);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--edex-green), var(--edex-green)) top left / 8px 1px,
+    linear-gradient(var(--edex-green), var(--edex-green)) top left / 1px 8px,
+    linear-gradient(var(--edex-green), var(--edex-green)) top right / 8px 1px,
+    linear-gradient(var(--edex-green), var(--edex-green)) top right / 1px 8px,
+    linear-gradient(var(--edex-green), var(--edex-green)) bottom left / 8px 1px,
+    linear-gradient(var(--edex-green), var(--edex-green)) bottom left / 1px 8px,
+    linear-gradient(var(--edex-green), var(--edex-green)) bottom right / 8px 1px,
+    linear-gradient(var(--edex-green), var(--edex-green)) bottom right / 1px 8px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--edex-green) 55%, transparent));
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stepLabel {
+  color: var(--edex-green);
+  font-size: 8px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* Status dot: idle = dim outline; active = teal fill that blinks. */
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: 1px solid var(--edex-dim);
+}
+
+.dotOn {
+  background: var(--edex-green);
+  border-color: var(--edex-green);
+  box-shadow: 0 0 4px var(--edex-green);
+  animation: armoryDotBlink 1.6s ease-in-out infinite;
+}
+
+@keyframes armoryDotBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.cardBody {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.sil {
+  width: 34px;
+  height: auto;
+  color: var(--edex-green);
+  opacity: 0.9;
+}
+
+.cardName {
+  color: var(--edex-green);
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* GO action bar under the grid: the bright green primary button from the
+   reference (strong glow), pulsing like an active state. */
+.goBar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.goLabel {
+  color: var(--edex-dim);
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.go {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #1fe796;
+  background: color-mix(in srgb, #1fe796 22%, transparent);
+  color: #1fe796;
+  font-family: var(--edex-font);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(31, 231, 150, 0.55);
+  animation: armoryGoPulse 2s ease-in-out infinite;
+}
+
+@keyframes armoryGoPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(31, 231, 150, 0.55); }
+  50% { box-shadow: 0 0 14px rgba(31, 231, 150, 0.85); }
+}

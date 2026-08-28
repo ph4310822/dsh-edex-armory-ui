@@ -1,0 +1,86 @@
+/* Shared widget section chrome: the card with an optional heading, plus
+   layout variants used by the shell bars' widget registries. ARMORY theme:
+   each card carries a corner-bracket treatment (thin teal-cyan L-brackets at
+   the corners with a subtle glow) per this reference's analysis — presence
+   "corner-brackets", 1px, #4fbcc7 accent, near-black card fill. */
+
+.section {
+  position: relative;
+  padding: 10px 12px;
+  background: var(--edex-panel-2);
+}
+
+/* Corner-bracket treatment (borderFeatures.cards): four thin teal L-brackets
+   at the card corners, 1px, with a faint accent glow. The bracket segments
+   sit ~3px inside the card edge (partial segments, not closed rectangles). */
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--edex-green), var(--edex-green)) top left / 12px 1px,
+    linear-gradient(var(--edex-green), var(--edex-green)) top left / 1px 12px,
+    linear-gradient(var(--edex-green), var(--edex-green)) top right / 12px 1px,
+    linear-gradient(var(--edex-green), var(--edex-green)) top right / 1px 12px,
+    linear-gradient(var(--edex-green), var(--edex-green)) bottom left / 12px 1px,
+    linear-gradient(var(--edex-green), var(--edex-green)) bottom left / 1px 12px,
+    linear-gradient(var(--edex-green), var(--edex-green)) bottom right / 12px 1px,
+    linear-gradient(var(--edex-green), var(--edex-green)) bottom right / 1px 12px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--edex-green) 55%, transparent));
+}
+
+.title {
+  color: var(--edex-green);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+/* Flex-fill the bar's leftover height (screen − other sections). */
+.fill {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Tight padding for full-bleed widgets (the globe). */
+.compact {
+  padding: 2px 4px;
+}
+
+/* Zero the chrome padding so the widget body owns all inner spacing
+   (full-bleed bottom widgets like the file list and terminal). */
+.bleed {
+  padding: 0;
+}
+
+/* Keep the section heading inset from the card edges when the section body
+   is compact (the globe) or bleed (bottom widgets). The title padding
+   compensates the section's own padding so every title text lands at the
+   same inset as the default sections (10px top, 12px sides):
+   compact section = 2px/4px → title 8px/8px; bleed section = 0 → 10px/12px. */
+.compact .title {
+  padding: 8px 8px 0;
+}
+
+.bleed .title {
+  padding: 10px 12px 0;
+}
+
+/* MANDATORY center reset: the center region hosts the ORIGINAL DSH UI, not a
+   themed card. The per-card chrome (panel-tone fill, corner brackets, any
+   border/shadow/margin/padding) must never paint over the workspace, so the
+   center section is fully transparent and borderless. The workspace chrome
+   (title bar + 1px frame) lives on the center CONTAINER in EdexShell.module.css. */
+.section[data-widget='center'] {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.section[data-widget='center']::before {
+  content: none;
+}

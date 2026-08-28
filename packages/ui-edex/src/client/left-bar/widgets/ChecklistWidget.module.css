@@ -1,0 +1,94 @@
+/* CHECKLIST widget: the armory status checklist — teal-label rows with
+   segmented bars + the bright green GO button. */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+}
+
+.key {
+  flex: none;
+  color: var(--edex-green);
+  letter-spacing: 1px;
+  font-size: 9px;
+  width: 44px;
+}
+
+.bar {
+  display: flex;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.barOn {
+  flex: 1;
+  height: 4px;
+  background: var(--edex-green);
+  opacity: 0.85;
+}
+
+.barOff {
+  flex: 1;
+  height: 4px;
+  background: color-mix(in srgb, var(--edex-dim) 30%, transparent);
+}
+
+.val {
+  flex: none;
+  color: var(--edex-dim);
+  font-size: 9px;
+  width: 28px;
+  text-align: right;
+}
+
+.valWide {
+  color: var(--edex-dim);
+  font-size: 9px;
+  margin-left: auto;
+}
+
+.goRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid color-mix(in srgb, var(--edex-border) 45%, transparent);
+}
+
+.goLabel {
+  color: var(--edex-dim);
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.go {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #1fe796;
+  background: color-mix(in srgb, #1fe796 22%, transparent);
+  color: #1fe796;
+  font-family: var(--edex-font);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(31, 231, 150, 0.55);
+  animation: goPulse 2s ease-in-out infinite;
+}
+
+@keyframes goPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(31, 231, 150, 0.55); }
+  50% { box-shadow: 0 0 14px rgba(31, 231, 150, 0.85); }
+}

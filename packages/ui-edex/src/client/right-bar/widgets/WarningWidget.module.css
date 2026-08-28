@@ -1,0 +1,45 @@
+/* WARNING widget: the reference's warning panel — amber-icon alert rows over
+   thin dividers, teal labels on the panel surface. */
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--edex-border) 45%, transparent);
+}
+
+.icon {
+  flex: none;
+  color: var(--edex-amber);
+  font-size: 10px;
+  text-shadow: 0 0 4px color-mix(in srgb, var(--edex-amber) 60%, transparent);
+}
+
+.label {
+  color: var(--edex-green);
+  letter-spacing: 1px;
+  font-size: 9px;
+}
+
+.value {
+  margin-left: auto;
+  color: var(--edex-dim);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.foot {
+  margin-top: auto;
+  padding-top: 4px;
+  color: var(--edex-dim);
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-align: right;
+}

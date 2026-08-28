@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "filename": "images (4).jpeg",
+    "source": "vision",
+    "url": null
+  },
+  "theme": {
+    "background": "#000000",
+    "panelTone": "#1d1d1d",
+    "primaryAccent": "#4FBCC7",
+    "secondaryAccent": "#155763",
+    "textPrimary": "#C9D1D0",
+    "textSecondary": "#626A6A",
+    "semanticColors": {
+      "success": "#1FE796",
+      "warn": "#F5B52D",
+      "error": "#F04A3E",
+      "info": "#4FBCC7"
+    },
+    "glowColor": "#4FBCC7"
+  },
+  "borderFeatures": {
+    "frame": {
+      "presence": "corner-brackets",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#155763",
+      "cornerRadiusPx": 0,
+      "glow": {
+        "color": "#4FBCC7",
+        "blurPx": 4,
+        "intensity": "subtle"
+      },
+      "notes": "Outer HUD frame is not a closed rectangle: thin glowing teal-cyan line segments with chamfered/angled cut corners (sci-fi bracket style), 1px, dark teal #155763 base with subtle #4FBCC7 glow"
+    },
+    "cards": {
+      "presence": "corner-brackets",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#36B7C5",
+      "cornerRadiusPx": 0,
+      "glow": {
+        "color": "#4FBCC7",
+        "blurPx": 4,
+        "intensity": "subtle"
+      },
+      "notes": "Each step card / panel has a thin glowing teal-cyan outline, near-rectangle but with chamfered/angled cut corners (partial segments + corner brackets, not closed boxes); title text sits directly at the top inside edge, no internal title separator bar; card background near-black"
+    },
+    "dividers": {
+      "presence": "partial-top",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#155763",
+      "cornerRadiusPx": 0,
+      "glow": {
+        "color": null,
+        "blurPx": 0,
+        "intensity": null
+      },
+      "notes": "Thin dark-teal 1px separator lines between grouped rows/lists; low contrast, no glow"
+    },
+    "inputs": {
+      "presence": "none",
+      "style": "none",
+      "widthPx": 1,
+      "color": "#36B7C5",
+      "cornerRadiusPx": 0,
+      "glow": {
+        "color": null,
+        "blurPx": 0,
+        "intensity": null
+      },
+      "notes": "No text input fields in the reference; the composer border inherits the teal card line language"
+    },
+    "activeIndicators": {
+      "presence": "partial",
+      "style": "solid",
+      "widthPx": 2,
+      "color": "#4FBCC7",
+      "cornerRadiusPx": 0,
+      "glow": {
+        "color": "#4FBCC7",
+        "blurPx": 6,
+        "intensity": "moderate"
+      },
+      "notes": "Active/selected elements are marked by brighter teal-cyan lines with a moderate glow; the bright green #1FE796 GO button is the primary action accent with strong glow"
+    }
+  },
+  "layout": {
+    "regions": [
+      { "name": "topBar", "topBar": true, "description": "horizontal progress/step navigation bar with numbered nodes (1-6)" },
+      { "name": "leftBar", "leftBar": true, "description": "CHECKLIST status panel with bars + bright green GO button at bottom" },
+      { "name": "center", "center": true, "description": "2x2 grid of equipment step cards (STEP 1 BOOTS, STEP 2 HAT, STEP 3 GLOVES, STEP 4 HELMET)" },
+      { "name": "rightBar", "rightBar": true, "description": "WARNING panel — list of alert items with amber icons" },
+      { "name": "bottomBar", "bottomBar": true, "description": "distributed gauges: circular meters, tick rings, status readouts" }
+    ]
+  },
+  "keyElements": [
+    { "type": "stepper", "description": "top horizontal numbered step progress bar", "region": "topBar" },
+    { "type": "checklist", "description": "left CHECKLIST panel with status bars and small readouts", "region": "leftBar" },
+    { "type": "actionButton", "description": "bright green circular GO button with glow", "region": "leftBar" },
+    { "type": "stepGrid", "description": "2x2 grid of STEP cards (BOOTS/HAT/GLOVES/HELMET) with equipment silhouettes", "region": "center" },
+    { "type": "warningList", "description": "right WARNING panel with amber icon alert rows", "region": "rightBar" },
+    { "type": "gauges", "description": "bottom circular meters, tick rings and status readouts", "region": "bottomBar" }
+  ],
+  "widgets": {
+    "reference": [
+      { "name": "CHECKLIST", "type": "statusList", "region": "leftBar", "description": "status checklist with bars and readouts" },
+      { "name": "ARMOR STEPS", "type": "stepGrid", "region": "center", "description": "2x2 equipment step cards (BOOTS/HAT/GLOVES/HELMET)" },
+      { "name": "WARNING", "type": "alertList", "region": "rightBar", "description": "warning/alert list with amber icons" },
+      { "name": "GAUGES", "type": "gauges", "region": "bottomBar", "description": "circular meters and tick rings" }
+    ],
+    "matches": [
+      { "reference": "CHECKLIST", "slot": "processes", "match": "partial" },
+      { "reference": "WARNING", "slot": "traffic", "match": "partial" },
+      { "reference": "GAUGES", "slot": "cpu", "match": "partial" },
+      { "reference": "ARMOR STEPS", "slot": null, "match": null }
+    ],
+    "featured": {
+      "reference": "ARMOR STEPS",
+      "name": "ARMOR STEPS",
+      "slot": "globe"
+    }
+  }
+}
