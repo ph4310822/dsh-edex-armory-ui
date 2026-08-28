@@ -89,6 +89,6 @@
 }
 
 @keyframes goPulse {
-  0%, 100% { box-shadow: 0 0 8px rgba(31, 231, 150, 0.55); }
-  50% { box-shadow: 0 0 14px rgba(31, 231, 150, 0.85); }
+  0%, 100% { box-shadow: 0 0 8px rgba(31, 231, 150, 0.55); opacity: 1; }
+  50% { box-shadow: 0 0 14px rgba(31, 231, 150, 0.85); opacity: 0.7; }
 }
